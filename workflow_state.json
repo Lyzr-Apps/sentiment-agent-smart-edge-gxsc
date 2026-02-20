@@ -1,0 +1,100 @@
+{
+  "app_name": "SentinelPost",
+  "created_at": "2026-02-20",
+  "agents": {
+    "sentiment_research_agent": {
+      "agent_id": "69982868904755664fe7c125",
+      "name": "Sentiment Research Agent",
+      "type": "sub_agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "has_image_output": false,
+      "has_voice_config": false,
+      "has_file_output": false,
+      "has_tools": false,
+      "response_schema_file": "response_schemas/sentiment_research_agent_response.json"
+    },
+    "content_writer_agent": {
+      "agent_id": "699828685dc0cb2d89ef883f",
+      "name": "Content Writer Agent",
+      "type": "sub_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.75,
+      "top_p": 0.95,
+      "has_image_output": false,
+      "has_voice_config": false,
+      "has_file_output": false,
+      "has_tools": false,
+      "response_schema_file": "response_schemas/content_writer_agent_response.json"
+    },
+    "sentiment_campaign_orchestrator": {
+      "agent_id": "699828b2849501fb4267fc11",
+      "name": "Sentiment Campaign Orchestrator",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "has_image_output": false,
+      "has_voice_config": false,
+      "has_file_output": false,
+      "has_tools": false,
+      "managed_agents": [
+        "69982868904755664fe7c125",
+        "699828685dc0cb2d89ef883f"
+      ],
+      "response_schema_file": "response_schemas/sentiment_campaign_orchestrator_response.json"
+    },
+    "visual_content_agent": {
+      "agent_id": "6998288bf71d44b61c7dd12f",
+      "name": "Visual Content Agent",
+      "type": "independent",
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "has_image_output": true,
+      "image_output_config": {
+        "model": "dall-e-3"
+      },
+      "has_voice_config": false,
+      "has_file_output": false,
+      "has_tools": false,
+      "response_schema_file": "response_schemas/visual_content_agent_response.json"
+    },
+    "social_publisher_agent": {
+      "agent_id": "6998289dad21b9c50a06f7b7",
+      "name": "Social Publisher Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "has_image_output": false,
+      "has_voice_config": false,
+      "has_file_output": false,
+      "has_tools": true,
+      "tool_configs": [
+        {
+          "tool_name": "Twitter",
+          "tool_source": "composio",
+          "action_names": [
+            "TWITTER_CREATION_OF_A_POST",
+            "TWITTER_USER_LOOKUP_ME"
+          ]
+        }
+      ],
+      "response_schema_file": "response_schemas/social_publisher_agent_response.json"
+    }
+  },
+  "agent_ids": [
+    "69982868904755664fe7c125",
+    "699828685dc0cb2d89ef883f",
+    "699828b2849501fb4267fc11",
+    "6998288bf71d44b61c7dd12f",
+    "6998289dad21b9c50a06f7b7"
+  ]
+}

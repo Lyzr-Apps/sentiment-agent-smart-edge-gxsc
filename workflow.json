@@ -1,0 +1,109 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Topic Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Sentiment Campaign Orchestrator",
+        "nodeCategory": "agent",
+        "agent_id": "699828b2849501fb4267fc11",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1,
+        "is_manager": true,
+        "managed_agents": [
+          {
+            "id": "69982868904755664fe7c125",
+            "name": "Sentiment Research Agent",
+            "role": "researcher"
+          },
+          {
+            "id": "699828685dc0cb2d89ef883f",
+            "name": "Content Writer Agent",
+            "role": "writer"
+          }
+        ]
+      },
+      {
+        "id": "research_agent",
+        "type": "Agent",
+        "label": "Sentiment Research Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69982868904755664fe7c125",
+        "provider": "perplexity",
+        "model": "sonar-pro",
+        "temperature": 0.2,
+        "top_p": 1,
+        "is_sub_agent": true
+      },
+      {
+        "id": "writer_agent",
+        "type": "Agent",
+        "label": "Content Writer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699828685dc0cb2d89ef883f",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.75,
+        "top_p": 0.95,
+        "is_sub_agent": true
+      },
+      {
+        "id": "visual_agent",
+        "type": "Agent",
+        "label": "Visual Content Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6998288bf71d44b61c7dd12f",
+        "provider": "google",
+        "model": "gemini-2.5-pro",
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "image_output_config": {
+          "model": "dall-e-3"
+        }
+      },
+      {
+        "id": "publisher_agent",
+        "type": "Agent",
+        "label": "Social Publisher Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6998289dad21b9c50a06f7b7",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "top_p": 1,
+        "tool_configs": [
+          {
+            "tool_name": "Twitter",
+            "tool_source": "composio",
+            "action_names": [
+              "TWITTER_CREATION_OF_A_POST",
+              "TWITTER_USER_LOOKUP_ME"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Campaign Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "research_agent" },
+      { "source": "manager_agent", "target": "writer_agent" },
+      { "source": "manager_agent", "target": "visual_agent" },
+      { "source": "visual_agent", "target": "publisher_agent" },
+      { "source": "publisher_agent", "target": "output_node" }
+    ]
+  }
+}

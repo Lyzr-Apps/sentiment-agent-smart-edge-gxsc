@@ -1,0 +1,22 @@
+{
+  "agent_name": "Content Writer Agent",
+  "agent_id": "699828685dc0cb2d89ef883f",
+  "description": "Takes sentiment research findings and generates multi-format marketing content: short-form text posts for Twitter/X and LinkedIn, video scripts for reels/short clips, and infographic content briefs in a conversational/casual tone",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "twitter_posts": "string",
+    "linkedin_posts": "string",
+    "video_scripts": "string",
+    "infographic_briefs": "string",
+    "content_strategy_notes": "string"
+  },
+  "example_response": {
+    "twitter_posts": "All Twitter/X posts with hashtags",
+    "linkedin_posts": "All LinkedIn posts with hooks and CTAs",
+    "video_scripts": "Video scripts with scene breakdowns",
+    "infographic_briefs": "Infographic briefs with data points and layout suggestions",
+    "content_strategy_notes": "Notes on content strategy and recommended posting approach"
+  }
+}

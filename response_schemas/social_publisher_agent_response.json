@@ -1,0 +1,31 @@
+{
+  "agent_name": "Social Publisher Agent",
+  "agent_id": "6998289dad21b9c50a06f7b7",
+  "description": "Posts user-approved text content and updates to Twitter/X; handles formatting and character limits for each platform",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "has_tools": true,
+  "tool_configs": [
+    {
+      "tool_name": "Twitter",
+      "tool_source": "composio",
+      "action_names": [
+        "TWITTER_CREATION_OF_A_POST",
+        "TWITTER_USER_LOOKUP_ME"
+      ]
+    }
+  ],
+  "response_schema": {
+    "publish_status": "string",
+    "post_url": "string",
+    "post_details": "string",
+    "errors": "string"
+  },
+  "example_response": {
+    "publish_status": "Success - 3 posts published",
+    "post_url": "https://twitter.com/user/status/123456789",
+    "post_details": "Details of what was posted including timestamps",
+    "errors": "none"
+  }
+}

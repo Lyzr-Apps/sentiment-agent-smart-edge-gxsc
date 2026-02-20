@@ -1,0 +1,32 @@
+{
+  "agent_name": "Sentiment Research Agent",
+  "agent_id": "69982868904755664fe7c125",
+  "description": "Deeply scans public web, forums, Reddit threads, LinkedIn discussions, and news to extract sentiment patterns, trending opinions, pain points, and emotional drivers around the specified industry/topic",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "sentiment_overview": "string",
+    "overall_sentiment_score": "string",
+    "key_themes": "string",
+    "emotional_drivers": "string",
+    "trending_opinions": "string",
+    "pain_points": "string",
+    "praise_points": "string",
+    "notable_quotes": "string",
+    "competitor_mentions": "string",
+    "source_breakdown": "string"
+  },
+  "example_response": {
+    "sentiment_overview": "High-level summary of overall sentiment landscape",
+    "overall_sentiment_score": "Positive: 45%, Negative: 30%, Neutral: 25%",
+    "key_themes": "Major themes identified from research",
+    "emotional_drivers": "Primary emotions driving the conversation",
+    "trending_opinions": "Current hot takes and trending viewpoints",
+    "pain_points": "Specific complaints and frustrations mentioned",
+    "praise_points": "Positive experiences and praise mentioned",
+    "notable_quotes": "Direct quotes from real discussions with source attribution",
+    "competitor_mentions": "How competitors are discussed and compared",
+    "source_breakdown": "Breakdown of findings by source (Reddit, LinkedIn, Forums, News)"
+  }
+}

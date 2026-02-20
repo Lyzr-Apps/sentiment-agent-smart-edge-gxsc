@@ -1,0 +1,29 @@
+{
+  "agent_name": "Visual Content Agent",
+  "agent_id": "6998288bf71d44b61c7dd12f",
+  "description": "Generates infographic designs, visual social media posts, and thumbnail concepts based on the content briefs produced by the Content Writer Agent",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "has_image_output": true,
+  "image_output_config": {
+    "model": "dall-e-3"
+  },
+  "response_schema": {
+    "visual_description": "string",
+    "design_notes": "string",
+    "image_prompt_used": "string"
+  },
+  "example_response": {
+    "visual_description": "Description of the generated visual content",
+    "design_notes": "Design decisions and aesthetic choices made",
+    "image_prompt_used": "The DALL-E prompt used to generate the image"
+  },
+  "module_outputs": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/generated-image.png"
+      }
+    ]
+  }
+}

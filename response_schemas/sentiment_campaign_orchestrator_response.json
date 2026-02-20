@@ -1,0 +1,43 @@
+{
+  "agent_name": "Sentiment Campaign Orchestrator",
+  "agent_id": "699828b2849501fb4267fc11",
+  "description": "Coordinates the sentiment research and content generation workflow; routes the user's topic/industry to the research agent, then passes findings to the content writer; aggregates all outputs into a unified campaign draft",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "is_manager": true,
+  "managed_agents": [
+    "69982868904755664fe7c125",
+    "699828685dc0cb2d89ef883f"
+  ],
+  "response_schema": {
+    "campaign_title": "string",
+    "sentiment_summary": "string",
+    "key_themes": "string",
+    "emotional_drivers": "string",
+    "trending_opinions": "string",
+    "pain_points": "string",
+    "praise_points": "string",
+    "notable_quotes": "string",
+    "twitter_posts": "string",
+    "linkedin_posts": "string",
+    "video_scripts": "string",
+    "infographic_briefs": "string",
+    "campaign_recommendations": "string"
+  },
+  "example_response": {
+    "campaign_title": "Campaign title based on the topic",
+    "sentiment_summary": "Summary of overall sentiment findings",
+    "key_themes": "Key themes identified",
+    "emotional_drivers": "Primary emotional drivers",
+    "trending_opinions": "Trending opinions found",
+    "pain_points": "Pain points identified",
+    "praise_points": "Praise points identified",
+    "notable_quotes": "Notable quotes from research",
+    "twitter_posts": "Generated Twitter/X posts",
+    "linkedin_posts": "Generated LinkedIn posts",
+    "video_scripts": "Generated video scripts",
+    "infographic_briefs": "Generated infographic briefs",
+    "campaign_recommendations": "Strategic recommendations for the campaign"
+  }
+}
